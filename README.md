@@ -1,42 +1,42 @@
-# Why your AI is lying confidently – and what to do about it
+# why your ai is lying confidently – and what to do about it
 
-**The problem:** Most machine learning models cannot express the idea
-of uncertainty; they are forced by softmax to select one of the classes
-even if that class is not the correct one. When a model declares that
-it is "90% certain," it could mean that it is actually right only in
-about 60% of cases.
+**the issue:** the majority of ml models can not represent the notion
+of being uncertain; they have to pick a class because of the
+softmax, even if this class is definitely not the one. when a model
+says that it is "90% sure," there is a chance that it is actually
+correct only in 60% of all instances.
 
-## My Approach
+## my approach
 
-1. Train the classifier on CIFAR-10 using ResNet18 embeddings
-2. Measure the discrepancy between model confidence and true accuracy
-3. Display overconfidence through reliability diagrams
-4. Perform temperature scaling with T = 2.10 to make it more consistent
-5. Create a selective prediction system to declare "I don't know" for certain cases
+1. train a classifier on cifar-10 using resnet18 embeddings
+2. detect the gap between confidence and real-world accuracy
+3. visualize the model's overconfidence using reliability diagrams
+4. apply temperature scaling with t = 2.10 for increased consistency
+5. build a selective prediction model to say "i don't know"
 
-## Results
+## outcomes
 
-By performing temperature scaling + selective predictions, I was able to
-boost accuracy significantly; **from 56.8% to over 85%**, by simply allowing
-model to declare its ignorance.
+after applying both temperature scaling and selective predictions, i was
+able to improve the model's performance drastically; from 56.8% to over
+85%, just letting the model declare its doubts.
 
-## Visualizations
+## visual representations
 
-### Overconfidence analysis
+### overconfidence assessment
 
 ![calibration](calibration_analysis.png)
 
-### Optimal temperature search
+### finding optimal temperature
 
 ![temperature](temperature_scaling.png)
 
-### Result after honest prediction
+### result with honest predictions
 
 ![results](honest_model.png)
 
-## Stack
+## technology stack
 
-- PyTorch, ResNet18 (feature extraction)
-- Scikit-Learn (logistic regression, calibration)
-- CIFAR-10 dataset (5,000 images)
-- Techniques used: temperature scaling + selective predictions
+- pytorch, resnet18 (for feature extraction)
+- scikit-learn (logistic regression & calibration)
+- cifar-10 (dataset, 5,000 images total)
+- methods applied: temperature scaling + selective predictions
